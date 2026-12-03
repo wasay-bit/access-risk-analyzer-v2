@@ -42,6 +42,7 @@ npm run setup     # creates data/users.json with 11 simulated people and prints 
 npm start         # opens the app at http://127.0.0.1:3000
 npm run report    # score the labelled set and print the table below
 npm run backtest  # score 60 past requests and compare with the decisions people made
+npm run expiring  # approved access that has expired, expires soon, or never expires
 ```
 
 Open the page, paste a token from the setup output, and sign in. Each token belongs to one person. Use "Load simulated requests" on an empty queue to add six example requests.
@@ -120,6 +121,20 @@ Three things came out of this:
 
 `npm run backtest` exits 1 if any request a person denied is scored below high. That is the one result the project treats as a failure rather than a disagreement, and a test asserts the same thing, so CI catches it too.
 
+## After approval: expiry and recertification
+
+Scoring happens when a request arrives. The most common way an account ends up over-privileged is quieter than that: the request was fine, the work finished, and nobody removed the access.
+
+`npm run expiring` reads the approved requests and sorts them into three piles:
+
+- **Overdue.** The end date has passed and the access should already be gone.
+- **Due soon.** Ends within 30 days, so someone should decide whether to renew it. `--days 60` widens the window.
+- **Permanent.** No end date at all, so it needs a recertification date instead of an expiry date.
+
+Only approved requests appear: pending, escalated and denied requests hold nothing. The logic is in `src/lifecycle.js` and takes the clock as an argument, so the tests can check it at any date.
+
+It reports; it does not revoke. Nothing here can remove access from a real system, and pretending otherwise would be the most dangerous thing in the project.
+
 ## Test it
 
 ```bash
@@ -147,6 +162,8 @@ The tests cover the scoring rules, input checks and their boundaries, review rul
 | `src/backtest.js` | Reads a history CSV and compares the analyzer with the decisions people made |
 | `scripts/backtest.js` | Runs the backtest over `data/history.csv` |
 | `data/history.csv` | 60 past requests with the reviewers' decisions (synthetic) |
+| `src/lifecycle.js` | Which approved access has expired, expires soon, or never expires |
+| `scripts/expiring.js` | Prints that review queue from `data/state.json` |
 | `public/` | The browser page (plain HTML, CSS, and JavaScript; no build step) |
 
 ### Scoring
@@ -185,4 +202,5 @@ See [WRITEUP.md](WRITEUP.md) for why the weights are what they are, what the lab
 - **Rejected decisions are logged**, but the audit log keeps only the last 500 entries.
 - **Single process, single file.** It is built for one machine. It is not meant for many servers or heavy traffic.
 - **The page is basic.** It has been checked for layout and text safety, but not for accessibility with a screen reader.
+- **Expiry is reported, not enforced.** `npm run expiring` tells you which access has lapsed. Nothing can actually remove it, because nothing is connected to a real directory.
 - **The weights are chosen, then checked against a synthetic history.** They are reasonable orderings, informed by one backtest over simulated decisions, not numbers from a real incident or audit dataset. The backtest proves the analyzer is consistent and that one weight was wrong; it does not prove the rest are right.

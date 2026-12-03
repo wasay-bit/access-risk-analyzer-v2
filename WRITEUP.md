@@ -15,6 +15,7 @@ The tool cannot fix the culture. What it can do is make the request describe its
 - Review enforcement: no self-approval, no double approval by the same person, two different approvers for high and critical, decisions locked once made.
 - An 18-case labelled set, a report script, and tests that fail if any decision changes.
 - A backtest (`src/backtest.js`) that scores a CSV of past requests and compares the result with what the reviewers did, plus a 60-request synthetic history to run it on.
+- A lifecycle check (`src/lifecycle.js`) that finds approved access which has expired, is about to expire, or never expires.
 
 ## Decisions worth explaining
 
@@ -57,7 +58,7 @@ The per-finding rates are the most useful output, and the least comfortable. Pri
 - The weights are chosen, then checked against one synthetic history. That history caught a genuine mistake in how self-approval was routed, which is a good sign for the method and no evidence at all that the remaining weights are right.
 - 60 synthetic requests and 18 labelled cases are a demonstration, not a calibration. A real deployment would need hundreds of historical requests with the decisions experts actually made.
 - The tool judges the request, not the person, and it cannot see whether the justification is true.
-- Nothing enforces that access is removed when the end date passes. The tool scores the request; it does not manage the lifecycle.
+- The lifecycle half is a report, not an action. `src/lifecycle.js` finds approved access that has expired, is about to expire, or has no end date, but nothing can remove it: the project has no connection to a real directory, and claiming to revoke access it cannot see would be worse than saying so.
 
 ## Next steps I would take
 

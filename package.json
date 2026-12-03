@@ -12,6 +12,7 @@
     "start": "node src/server.js",
     "report": "node scripts/risk-report.js",
     "backtest": "node scripts/backtest.js",
+    "expiring": "node scripts/expiring.js",
     "test": "node --test"
   }
 }
