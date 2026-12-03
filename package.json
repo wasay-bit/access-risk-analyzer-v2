@@ -11,6 +11,7 @@
     "setup": "node scripts/setup-users.js",
     "start": "node src/server.js",
     "report": "node scripts/risk-report.js",
+    "backtest": "node scripts/backtest.js",
     "test": "node --test"
   }
 }

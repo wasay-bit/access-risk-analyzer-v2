@@ -1,0 +1,61 @@
+id,date,requester,jobTitle,employmentType,roles,durationDays,lastLogin,approver,justification,decision,reviewers
+REQ-1001,2025-01-08,priya.n,Software Engineer,employee,repo-read;repo-write;staging-deploy,30,2025-01-07,dan.lee,"Working on the checkout service for the release, including staging deploys and reviews.",approved,1
+REQ-1002,2025-01-13,marcus.t,Support Analyst,employee,ticket-read;ticket-write,60,2025-01-11,lee.m,Covering the ticket queue during the holiday period for the support rota.,approved,1
+REQ-1003,2025-01-19,alex.k,Finance Analyst,employee,erp-read;expense-approve,90,2025-01-16,dan.lee,Month-end close support for the quarterly reconciliations and approvals.,approved,1
+REQ-1004,2025-01-25,sam.o,Security Analyst,employee,siem-read;edr-read;ticket-write,30,2025-01-20,lee.m,Investigating a suspected endpoint incident and need to isolate affected hosts.,approved,1
+REQ-1005,2025-01-31,jordan.p,HR Specialist,employee,hris-read;hris-write;siem-read,30,2025-01-24,dan.lee,"Onboarding support for the new hire cohort, including records checks.",approved,1
+REQ-1006,2025-02-06,chen.w,Software Engineer,contractor,repo-read;repo-write;staging-deploy;prod-deploy,60,2025-01-25,lee.m,"Schema migration for the orders database, reviewed by the data team beforehand.",denied,2
+REQ-1007,2025-02-12,nina.b,Support Analyst,contractor,ticket-read;ticket-write;db-admin,14,2025-01-13,dan.lee,Release engineering for the checkout service during the freeze period.,denied,2
+REQ-1008,2025-02-18,dave.o,Software Engineer,employee,repo-read;repo-write;staging-deploy;prod-deploy,180,2024-10-21,lee.m,Cross-checking payroll against expenses during the quarterly close.,approved,1
+REQ-1009,2025-02-24,rachel.s,Finance Analyst,employee,erp-read;expense-approve,30,2024-08-08,rachel.s,Need access.,denied,1
+REQ-1010,2025-03-02,lee.m,Security Analyst,employee,siem-read;edr-read;ticket-write;payroll-read,,2025-03-01,lee.m,Need access.,denied,1
+REQ-1011,2025-03-08,maya.c,HR Specialist,employee,hris-read;hris-write,60,2025-03-06,dan.lee,"Working on the checkout service for the release, including staging deploys and reviews.",approved,1
+REQ-1012,2025-03-14,tom.h,Support Analyst,employee,ticket-read;ticket-write,90,2025-03-11,lee.m,Covering the ticket queue during the holiday period for the support rota.,approved,1
+REQ-1013,2025-03-20,priya.n,Software Engineer,employee,repo-read;repo-write;staging-deploy,30,2025-03-15,dan.lee,Month-end close support for the quarterly reconciliations and approvals.,approved,1
+REQ-1014,2025-03-25,marcus.t,Support Analyst,employee,ticket-read;ticket-write,60,2025-03-18,lee.m,Investigating a suspected endpoint incident and need to isolate affected hosts.,approved,1
+REQ-1015,2025-03-31,alex.k,Finance Analyst,employee,erp-read;expense-approve;siem-read,30,2025-03-19,dan.lee,"Onboarding support for the new hire cohort, including records checks.",approved,1
+REQ-1016,2025-04-06,sam.o,Security Analyst,employee,siem-read;edr-read;ticket-write;prod-deploy,60,2025-03-07,lee.m,"Schema migration for the orders database, reviewed by the data team beforehand.",approved,1
+REQ-1017,2025-04-12,jordan.p,HR Specialist,employee,hris-read;hris-write;db-admin,14,2024-12-13,dan.lee,Release engineering for the checkout service during the freeze period.,escalated,2
+REQ-1018,2025-04-18,chen.w,Software Engineer,contractor,repo-read;repo-write;staging-deploy;prod-deploy,180,2024-09-30,lee.m,Cross-checking payroll against expenses during the quarterly close.,denied,2
+REQ-1019,2025-04-24,nina.b,Support Analyst,contractor,ticket-read;ticket-write,30,2025-04-23,nina.b,Need access.,denied,1
+REQ-1020,2025-04-30,dave.o,Software Engineer,employee,repo-read;repo-write;staging-deploy;payroll-read,,2025-04-28,lee.m,Need access.,approved,1
+REQ-1021,2025-05-06,rachel.s,Finance Analyst,employee,erp-read;expense-approve,90,2025-05-03,dan.lee,"Working on the checkout service for the release, including staging deploys and reviews.",approved,1
+REQ-1022,2025-05-12,lee.m,Security Analyst,employee,siem-read;edr-read;ticket-write,30,2025-05-07,lee.m,Covering the ticket queue during the holiday period for the support rota.,denied,1
+REQ-1023,2025-05-18,maya.c,HR Specialist,employee,hris-read;hris-write,60,2025-05-11,dan.lee,Month-end close support for the quarterly reconciliations and approvals.,approved,1
+REQ-1024,2025-05-24,tom.h,Support Analyst,employee,ticket-read;ticket-write,90,2025-05-12,lee.m,Investigating a suspected endpoint incident and need to isolate affected hosts.,approved,1
+REQ-1025,2025-05-30,priya.n,Software Engineer,employee,repo-read;repo-write;staging-deploy;siem-read,30,2025-04-30,dan.lee,"Onboarding support for the new hire cohort, including records checks.",approved,1
+REQ-1026,2025-06-04,marcus.t,Support Analyst,employee,ticket-read;ticket-write;prod-deploy,60,2025-02-04,lee.m,"Schema migration for the orders database, reviewed by the data team beforehand.",approved,1
+REQ-1027,2025-06-10,alex.k,Finance Analyst,employee,erp-read;expense-approve;db-admin,14,2024-11-22,dan.lee,Release engineering for the checkout service during the freeze period.,escalated,2
+REQ-1028,2025-06-16,sam.o,Security Analyst,employee,siem-read;edr-read;ticket-write;prod-deploy,180,2025-06-15,lee.m,Cross-checking payroll against expenses during the quarterly close.,approved,1
+REQ-1029,2025-06-22,jordan.p,HR Specialist,employee,hris-read;hris-write,30,2025-06-20,jordan.p,Need access.,denied,1
+REQ-1030,2025-06-28,chen.w,Software Engineer,contractor,repo-read;repo-write;staging-deploy;payroll-read,,2025-06-25,lee.m,Need access.,denied,2
+REQ-1031,2025-07-04,nina.b,Support Analyst,contractor,ticket-read;ticket-write,30,2025-06-29,dan.lee,"Working on the checkout service for the release, including staging deploys and reviews.",approved,1
+REQ-1032,2025-07-10,dave.o,Software Engineer,employee,repo-read;repo-write;staging-deploy,60,2025-07-03,lee.m,Covering the ticket queue during the holiday period for the support rota.,approved,1
+REQ-1033,2025-07-16,rachel.s,Finance Analyst,employee,erp-read;expense-approve,90,2025-07-04,dan.lee,Month-end close support for the quarterly reconciliations and approvals.,approved,1
+REQ-1034,2025-07-22,lee.m,Security Analyst,employee,siem-read;edr-read;ticket-write,30,2025-06-22,lee.m,Investigating a suspected endpoint incident and need to isolate affected hosts.,denied,1
+REQ-1035,2025-07-28,maya.c,HR Specialist,employee,hris-read;hris-write;siem-read,30,2025-03-30,dan.lee,"Onboarding support for the new hire cohort, including records checks.",approved,1
+REQ-1036,2025-08-03,tom.h,Support Analyst,employee,ticket-read;ticket-write;prod-deploy,60,2025-01-15,lee.m,"Schema migration for the orders database, reviewed by the data team beforehand.",approved,1
+REQ-1037,2025-08-09,priya.n,Software Engineer,employee,repo-read;repo-write;staging-deploy;db-admin,14,2025-08-08,dan.lee,Release engineering for the checkout service during the freeze period.,escalated,2
+REQ-1038,2025-08-14,marcus.t,Support Analyst,employee,ticket-read;ticket-write;prod-deploy,180,2025-08-12,lee.m,Cross-checking payroll against expenses during the quarterly close.,approved,1
+REQ-1039,2025-08-20,alex.k,Finance Analyst,employee,erp-read;expense-approve,30,2025-08-17,alex.k,Need access.,denied,1
+REQ-1040,2025-08-26,sam.o,Security Analyst,employee,siem-read;edr-read;ticket-write;payroll-read,,2025-08-21,lee.m,Need access.,approved,1
+REQ-1041,2025-09-01,jordan.p,HR Specialist,employee,hris-read;hris-write,60,2025-08-25,dan.lee,"Working on the checkout service for the release, including staging deploys and reviews.",approved,1
+REQ-1042,2025-09-07,chen.w,Software Engineer,contractor,repo-read;repo-write;staging-deploy,90,2025-08-26,lee.m,Covering the ticket queue during the holiday period for the support rota.,approved,1
+REQ-1043,2025-09-13,nina.b,Support Analyst,contractor,ticket-read;ticket-write,30,2025-08-14,dan.lee,Month-end close support for the quarterly reconciliations and approvals.,approved,1
+REQ-1044,2025-09-19,dave.o,Software Engineer,employee,repo-read;repo-write;staging-deploy,60,2025-05-22,lee.m,Investigating a suspected endpoint incident and need to isolate affected hosts.,approved,1
+REQ-1045,2025-09-25,rachel.s,Finance Analyst,employee,erp-read;expense-approve;siem-read,30,2025-03-09,dan.lee,"Onboarding support for the new hire cohort, including records checks.",approved,1
+REQ-1046,2025-10-01,lee.m,Security Analyst,employee,siem-read;edr-read;ticket-write;prod-deploy,60,2025-09-30,lee.m,"Schema migration for the orders database, reviewed by the data team beforehand.",denied,1
+REQ-1047,2025-10-07,maya.c,HR Specialist,employee,hris-read;hris-write;db-admin,14,2025-10-05,dan.lee,Release engineering for the checkout service during the freeze period.,escalated,2
+REQ-1048,2025-10-13,tom.h,Support Analyst,employee,ticket-read;ticket-write;prod-deploy,180,2025-10-10,lee.m,Cross-checking payroll against expenses during the quarterly close.,approved,1
+REQ-1049,2025-10-19,priya.n,Software Engineer,employee,repo-read;repo-write;staging-deploy,30,2025-10-14,priya.n,Need access.,denied,1
+REQ-1050,2025-10-24,marcus.t,Support Analyst,employee,ticket-read;ticket-write;payroll-read,,2025-10-17,lee.m,Need access.,approved,1
+REQ-1051,2025-10-30,alex.k,Finance Analyst,employee,erp-read;expense-approve,90,2025-10-18,dan.lee,"Working on the checkout service for the release, including staging deploys and reviews.",approved,1
+REQ-1052,2025-11-05,sam.o,Security Analyst,employee,siem-read;edr-read;ticket-write,30,2025-10-06,lee.m,Covering the ticket queue during the holiday period for the support rota.,approved,1
+REQ-1053,2025-11-11,jordan.p,HR Specialist,employee,hris-read;hris-write,60,2025-07-14,dan.lee,Month-end close support for the quarterly reconciliations and approvals.,approved,1
+REQ-1054,2025-11-17,chen.w,Software Engineer,contractor,repo-read;repo-write;staging-deploy,90,2025-05-01,lee.m,Investigating a suspected endpoint incident and need to isolate affected hosts.,approved,1
+REQ-1055,2025-11-23,nina.b,Support Analyst,contractor,ticket-read;ticket-write;siem-read,30,2025-11-22,dan.lee,"Onboarding support for the new hire cohort, including records checks.",approved,1
+REQ-1056,2025-11-29,dave.o,Software Engineer,employee,repo-read;repo-write;staging-deploy;prod-deploy,60,2025-11-27,lee.m,"Schema migration for the orders database, reviewed by the data team beforehand.",approved,1
+REQ-1057,2025-12-05,rachel.s,Finance Analyst,employee,erp-read;expense-approve;db-admin,14,2025-12-02,dan.lee,Release engineering for the checkout service during the freeze period.,approved,1
+REQ-1058,2025-12-11,lee.m,Security Analyst,employee,siem-read;edr-read;ticket-write;prod-deploy,180,2025-12-06,lee.m,Cross-checking payroll against expenses during the quarterly close.,denied,1
+REQ-1059,2025-12-17,maya.c,HR Specialist,employee,hris-read;hris-write,30,2025-12-10,maya.c,Need access.,denied,1
+REQ-1060,2025-12-23,tom.h,Support Analyst,employee,ticket-read;ticket-write;payroll-read,,2025-12-11,lee.m,Need access.,approved,1

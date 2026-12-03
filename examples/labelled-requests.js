@@ -87,7 +87,7 @@ export const CASES = [
   },
   {
     name: "finance-self-approval",
-    why: "The requester is also the approver. Separation of duties is the largest single penalty.",
+    why: "The requester is also the approver. The score is 38, but the level is forced to critical: a broken control is not a risk to weigh, it is a request that cannot be approved as it stands. The backtest is what set this.",
     request: {
       requester: "alex.k",
       jobTitle: "Finance Analyst",
@@ -98,7 +98,7 @@ export const CASES = [
       approver: "alex.k",
       justification: "Month-end close support for the Q4 reconciliations and approvals.",
     },
-    expect: { score: 38, level: "high", approvals: 2, findings: ["sensitive", "self-approval"] },
+    expect: { score: 38, level: "critical", approvals: 2, findings: ["sensitive", "self-approval"] },
   },
   {
     name: "finance-dormant-account",

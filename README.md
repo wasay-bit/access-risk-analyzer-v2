@@ -41,6 +41,7 @@ npm test
 npm run setup     # creates data/users.json with 11 simulated people and prints their tokens once
 npm start         # opens the app at http://127.0.0.1:3000
 npm run report    # score the labelled set and print the table below
+npm run backtest  # score 60 past requests and compare with the decisions people made
 ```
 
 Open the page, paste a token from the setup output, and sign in. Each token belongs to one person. Use "Load simulated requests" on an empty queue to add six example requests.
@@ -61,7 +62,7 @@ If you lose the tokens, run `npm run setup -- --force`. This replaces the users 
 | support-one-extra-role | 10 | low | 1 | over-scope |
 | support-three-extra-roles | 61 | critical | 2 | over-scope, sensitive, write-and-deploy |
 | engineer-db-admin | 35 | high | 2 | over-scope, privileged |
-| finance-self-approval | 38 | high | 2 | sensitive, self-approval |
+| finance-self-approval | 38 | critical | 2 | sensitive, self-approval |
 | finance-dormant-account | 15 | medium | 1 | dormant |
 | hr-permanent-access | 23 | medium | 1 | sensitive, permanent |
 | security-long-window | 10 | low | 1 | long-duration |
@@ -76,9 +77,48 @@ If you lose the tokens, run `npm run setup -- --force`. This replaces the users 
 | contractor-everything-wrong | 100 | critical | 2 | all nine findings |
 | engineer-two-extra-roles | 20 | medium | 1 | over-scope |
 
-18 cases: 4 low, 7 medium, 5 high, 2 critical. The clock is fixed in the data file, so the dormant-account rule gives the same answer on every run.
+18 cases: 4 low, 7 medium, 4 high, 3 critical. The clock is fixed in the data file, so the dormant-account rule gives the same answer on every run.
 
-The set is deliberately awkward in places. `contractor-no-sensitive-access` is a contractor request that scores zero, to show that contractor status is not a finding on its own. `engineer-db-admin` scores 35, exactly on the high threshold, and is high anyway because privileged access is forced to high. `contractor-everything-wrong` fires all nine rules; its raw weights sum to 158, and the cap is what turns that into 100.
+The set is deliberately awkward in places. `contractor-no-sensitive-access` is a contractor request that scores zero, to show that contractor status is not a finding on its own. `engineer-db-admin` scores 35, exactly on the high threshold, and is high anyway because privileged access is forced to high. `finance-self-approval` scores 38 and is critical anyway, because a request that approves itself is a broken control rather than a risk to weigh. `contractor-everything-wrong` fires all nine rules; its raw weights sum to 158, and the cap is what turns that into 100.
+
+## Backtesting against past decisions
+
+A labelled set shows the analyzer is consistent. It does not show that the analyzer agrees with people. `data/history.csv` is a history of **60 past requests** with what the reviewers actually did, and `npm run backtest` scores them and compares.
+
+The history is synthetic, and the reviewer behaviour in it is a simple model written on purpose: deny self-approvals, deny contractors with sensitive access, escalate privileged requests to two approvers, approve the rest with one. It is a stand-in for a real export, not evidence about real reviewers.
+
+```
+Scored 60 past requests: 41 approved, 4 escalated, 15 denied.
+
+Levels assigned by the analyzer:
+  low 18, medium 16, high 12, critical 14
+
+Routing: did the number of approvers match?
+  38 of 45 reviewed requests agree (84.4%)
+  under-routed (analyzer wanted two, one person signed): 7
+  over-routed (one was enough, two people signed): 0
+
+Denials: 15 of 15 denied requests were already scored high or critical.
+```
+
+Three things came out of this:
+
+- **It found a real bug in the policy.** The first run scored two denied requests as medium. Both were self-approvals: the analyzer gave them 30 points, which is "medium", and a person refused them outright. The fix was to treat a self-approval as a forced critical rather than a weight — a broken control is not something to weigh against other factors. That is why `finance-self-approval` reads 38 and critical.
+- **The seven under-routed requests are all privileged access approved by one person.** They are the deliberate inconsistency in the history: humans escalate privileged requests 80% of the time, and the other 20% is where a scoring tool earns its place.
+- **Only one finding tracks the reviewers.** Privileged access was escalated 80% of the time it fired. Everything else was escalated between 0% and 20%: in this history, reviewers did not route on over-scope, sensitivity, dormancy or a thin reason. Either the weights are wrong or the reviewers were; a real export is how you would tell.
+
+| Finding | Reviewed | Two reviewers | Rate |
+|---|---|---|---|
+| privileged | 5 | 4 | 80% |
+| dormant | 10 | 2 | 20% |
+| over-scope | 23 | 4 | 17% |
+| sensitive | 28 | 3 | 11% |
+| long-duration | 4 | 0 | 0% |
+| permanent | 4 | 0 | 0% |
+| weak-justification | 4 | 0 | 0% |
+| write-and-deploy | 2 | 0 | 0% |
+
+`npm run backtest` exits 1 if any request a person denied is scored below high. That is the one result the project treats as a failure rather than a disagreement, and a test asserts the same thing, so CI catches it too.
 
 ## Test it
 
@@ -104,6 +144,9 @@ The tests cover the scoring rules, input checks and their boundaries, review rul
 | `src/file-store.js` | Saves state to `data/state.json` using a write-then-rename |
 | `examples/labelled-requests.js` | 18 simulated requests with the decision each should get |
 | `scripts/risk-report.js` | Scores the labelled set, prints the table, exits 1 on a mismatch |
+| `src/backtest.js` | Reads a history CSV and compares the analyzer with the decisions people made |
+| `scripts/backtest.js` | Runs the backtest over `data/history.csv` |
+| `data/history.csv` | 60 past requests with the reviewers' decisions (synthetic) |
 | `public/` | The browser page (plain HTML, CSS, and JavaScript; no build step) |
 
 ### Scoring
@@ -117,7 +160,7 @@ Each rule adds points, and the total is capped at 100:
 - Permanent access (15) or long access over 90 days (10)
 - Justification under 20 characters (15)
 - Account not used for over 90 days (15)
-- Requester is also the approver (30)
+- Requester is also the approver (30, and always critical: a request that approves itself is not approvable as it stands)
 - Can change code and deploy it (15)
 
 Levels: 60+ critical, 35+ high, 15+ medium, below 15 low. High and critical need two different approvers.
@@ -142,4 +185,4 @@ See [WRITEUP.md](WRITEUP.md) for why the weights are what they are, what the lab
 - **Rejected decisions are logged**, but the audit log keeps only the last 500 entries.
 - **Single process, single file.** It is built for one machine. It is not meant for many servers or heavy traffic.
 - **The page is basic.** It has been checked for layout and text safety, but not for accessibility with a screen reader.
-- **The weights are chosen, not derived.** They are reasonable orderings, not numbers from a real incident dataset. The labelled set proves the analyzer is consistent, not that the weights are right.
+- **The weights are chosen, then checked against a synthetic history.** They are reasonable orderings, informed by one backtest over simulated decisions, not numbers from a real incident or audit dataset. The backtest proves the analyzer is consistent and that one weight was wrong; it does not prove the rest are right.

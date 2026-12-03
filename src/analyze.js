@@ -110,10 +110,16 @@ export function analyze(req, now = Date.now()) {
   }
 
   // 8. Separation of duties: the requester is also the named approver.
+  // This is a broken control, not a risk to weigh. The score still adds up,
+  // but the level is forced to critical, because a request that approves
+  // itself must not be granted as it stands. The backtest in
+  // scripts/backtest.js is what set this: every self-approved request in the
+  // history was denied by a person, and scoring it "medium" missed that.
   if (req.approver && req.approver.trim().toLowerCase() === req.requester.trim().toLowerCase()) {
     findings.push({
       id: "self-approval",
       weight: 30,
+      forceCritical: true,
       title: "Requester is the approver",
       detail: "Separation of duties is broken. Someone else must approve this.",
       fix: "Have a different person approve this request.",
@@ -137,6 +143,11 @@ export function analyze(req, now = Date.now()) {
   // Privileged access is always at least "high", whatever the score.
   if (findings.some((f) => f.forceHigh) && (band.level === "low" || band.level === "medium")) {
     band = LEVELS.find((l) => l.level === "high");
+  }
+  // A broken control overrides the score completely: the request is not
+  // approvable as it stands, however tidy the rest of it looks.
+  if (findings.some((f) => f.forceCritical)) {
+    band = LEVELS.find((l) => l.level === "critical");
   }
 
   const analysis = {
