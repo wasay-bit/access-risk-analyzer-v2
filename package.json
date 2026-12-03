@@ -10,6 +10,7 @@
   "scripts": {
     "setup": "node scripts/setup-users.js",
     "start": "node src/server.js",
+    "report": "node scripts/risk-report.js",
     "test": "node --test"
   }
 }
